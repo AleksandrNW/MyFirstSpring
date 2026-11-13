@@ -2,9 +2,29 @@ package org.example;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 public class HelloController {
+
+    // Для этого метода нужен UserRepository
+    private final UserRepository userRepository;
+
+    public HelloController(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    @PostMapping("/addUser")
+    public String addUser(
+            @RequestParam("name") String name,
+            @RequestParam("age") int age) {
+
+        System.out.println("Получены данные: name=" + name + ", age=" + age);
+        User newUser = new User(name, age);
+        userRepository.save(newUser);
+        return "Пользователь " + name + " успешно сохранен!";
+    }
 
     @GetMapping("/hello")
     public String sayHello() {
@@ -16,4 +36,6 @@ public class HelloController {
         int b = 10;
         return "Сумма чисел равна: " + (a + b);
     }
+
+
 }
