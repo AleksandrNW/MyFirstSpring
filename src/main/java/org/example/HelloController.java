@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import java.util.List;
 
 @RestController
 public class HelloController {
@@ -25,7 +26,11 @@ public class HelloController {
         userRepository.save(newUser);
         return "Пользователь " + name + " успешно сохранен!";
     }
-
+    @GetMapping("/users")
+    public List<User> getAllUsers() {
+        // Метод findAll() из UserRepository вернет список всех пользователей из базы
+        return userRepository.findAll();
+    }
     @GetMapping("/hello")
     public String sayHello() {
         return "Привет! Я написал свой первый бэкенд на Java!";
