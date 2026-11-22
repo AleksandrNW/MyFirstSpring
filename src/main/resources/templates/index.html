@@ -28,5 +28,26 @@
 
 <h3 th:if="${message}" th:text="${message}" style="color: green;"></h3>
 
+<h3>Список всех пользователей</h3>
+<table border="1" cellpadding="5" style="border-collapse: collapse;">
+    <tr>
+        <th>ID</th>
+        <th>Имя</th>
+        <th>Возраст</th>
+        <th>Действие</th>
+    </tr>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.name}"></td>
+        <td th:text="${user.age}"></td>
+        <td>
+            <form th:action="@{/deleteUser}" method="post" style="margin:0;">
+                <input type="hidden" name="id" th:value="${user.id}" />
+                <button type="submit" style="background-color: #f44336; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Удалить</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
 </body>
 </html>

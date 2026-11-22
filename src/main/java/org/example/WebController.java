@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller // Внимание: здесь @Controller, а не @RestController!
 public class WebController {
@@ -17,8 +18,10 @@ public class WebController {
 
     // Показывает страницу с формой (GET запрос)
     @GetMapping("/web")
-    public String showForm() {
-        return "index"; // Это имя файла из папки templates (index.html)
+    public String showForm(Model model) {
+        // Передаем список пользователей из базы на страницу
+        model.addAttribute("users", userRepository.findAll());
+        return "index";
     }
 
     // Обрабатывает нажатие кнопки "Сохранить" (POST запрос)
@@ -34,5 +37,10 @@ public class WebController {
         model.addAttribute("message", "Пользователь " + name + " успешно добавлен!");
 
         return "index"; // Возвращаемся на ту же страницу
+    }
+    @PostMapping("/deleteUser")
+    public String deleteUser(@RequestParam("id") Long id) {
+        userRepository.deleteById(id);
+        return "redirect:/web";
     }
 }
