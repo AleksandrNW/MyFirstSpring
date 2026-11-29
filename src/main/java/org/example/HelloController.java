@@ -1,9 +1,7 @@
 package org.example;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -41,6 +39,15 @@ public class HelloController {
         int b = 10;
         return "Сумма чисел равна: " + (a + b);
     }
-
+    // Удаление пользователя по ID
+    @DeleteMapping("/deleteUser/{id}")
+    public String deleteUser(@PathVariable Long id) {
+        if (userRepository.existsById(id)) {
+            userRepository.deleteById(id);
+            return "Пользователь с ID " + id + " успешно удален!";
+        } else {
+            return "Пользователь с ID " + id + " не найден.";
+        }
+    }
 
 }

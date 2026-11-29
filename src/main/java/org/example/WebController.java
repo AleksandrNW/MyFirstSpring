@@ -18,9 +18,18 @@ public class WebController {
 
     // Показывает страницу с формой (GET запрос)
     @GetMapping("/web")
-    public String showForm(Model model) {
-        // Передаем список пользователей из базы на страницу
-        model.addAttribute("users", userRepository.findAll());
+    public String showForm(@RequestParam(value = "page", defaultValue = "0") int page, Model model) {
+        // Создаем объект Pageable (0 - номер страницы, 5 - количество пользователей на странице)
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, 5);
+
+        // Получаем страницу с пользователями из базы
+        org.springframework.data.domain.Page<User> userPage = userRepository.findAll(pageable);
+
+        // Передаем на страницу список пользователей и информацию о страницах
+        model.addAttribute("users", userPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", userPage.getTotalPages());
+
         return "index";
     }
 
