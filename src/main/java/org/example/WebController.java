@@ -11,9 +11,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class WebController {
 
     private final UserRepository userRepository;
+    private final PostRepository postRepository;
 
-    public WebController(UserRepository userRepository) {
+    public WebController(UserRepository userRepository, PostRepository postRepository) {
         this.userRepository = userRepository;
+        this.postRepository = postRepository;
     }
 
     // Показывает страницу с формой (GET запрос)
@@ -46,6 +48,30 @@ public class WebController {
         model.addAttribute("message", "Пользователь " + name + " успешно добавлен!");
 
         return "index"; // Возвращаемся на ту же страницу
+    }
+    // Показывает страницу с формой для создания поста
+    @GetMapping("/createPost")
+    public String showPostForm(Model model) {
+        model.addAttribute("users", userRepository.findAll()); // Передаем список всех пользователей для выбора автора
+        return "createPost"; // Имя HTML-файла
+    }
+
+    // Обрабатывает отправку формы
+    @PostMapping("/savePost")
+    public String savePost(@RequestParam("title") String title,
+                           @RequestParam("content") String content,
+                           @RequestParam("authorId") Long authorId) {
+        User author = userRepository.findById(authorId).orElse(null);
+        if (author != null) {
+            Post post = new Post(title, content, author);
+            postRepository.save(post);
+        }
+        return "redirect:/createPost?success"; // Возвращаемся на форму с сообщением об успехе
+    }
+    @GetMapping("/posts")
+    public String showPosts(Model model) {
+        model.addAttribute("posts", postRepository.findAll());
+        return "posts"; // Имя HTML-файла
     }
     @PostMapping("/deleteUser")
     public String deleteUser(@RequestParam("id") Long id) {

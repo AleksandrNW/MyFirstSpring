@@ -4,6 +4,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import java.util.List;
+import java.util.ArrayList;
+import jakarta.persistence.*;
 
 @Entity(name = "users") // Говорит Spring: "Этот класс — таблица в базе данных"
 public class User {
@@ -23,6 +26,9 @@ public class User {
         this.name = name;
         this.age = age;
     }
+    // Связь "Один ко многим": у одного пользователя может быть много постов
+    @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Post> posts = new ArrayList<>();
 
     // Геттеры и сеттеры (нужны, чтобы Spring мог читать и записывать данные)
     public Long getId() { return id; }
