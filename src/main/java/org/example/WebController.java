@@ -78,4 +78,8 @@ public class WebController {
         userRepository.deleteById(id);
         return "redirect:/web";
     }
+    @GetMapping("/login")
+    public String login() {
+        return "login"; // Возвращает наш HTML-файл login.html
+    }
 }
